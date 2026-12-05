@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ระบบแจ้งซ่อมและตรวจสอบอุปกรณ์คอมพิวเตอร์ / เครื่องพิมพ์ - SSRU GenEd (อาคาร 34)</title>
   <!-- โหลด Tailwind CSS และฟอนต์ภาษาไทย Sarabun -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com"></script>พล
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -191,7 +191,7 @@
         assetName: 'ชุดคอมพิวเตอร์สำหรับจัดการเรียนการสอน (HP ProDesk 400 G9)',
         assetType: 'computer',
         room: 'คอมพิวเตอร์สำหรับจัดการเรียนการสอน',
-        inspector: 'นายณัฐพล วงศ์สุวรรณ',
+        inspector: 'นายวราวุธ ชื่นครุฑ',
         date: '28 พ.ย. 2569',
         overallHealth: 'normal',
         notes: 'สภาพเครื่องสมบูรณ์ พื้นที่ SSD ว่าง 72% ระบบทำงานรวดเร็วพร้อมสอน'
@@ -556,8 +556,8 @@
         userConfirmed: false,
         createdAt: nowStr,
         updatedAt: nowStr,
-        technicianName: 'รอมอบหมายเจ้าหน้าที่ IT',
-        techNotes: 'ระบบได้รับแจ้งซ่อมเรียบร้อยแล้ว เจ้าหน้าที่ IT อาคาร 34 กำลังตรวจสอบคิวงาน',
+        technicianName: 'รอมอบหมายเจ้าหน้าที่ให้บริการ',
+        techNotes: 'ระบบได้รับแจ้งซ่อมเรียบร้อยแล้ว เจ้าหน้าที่ให้บริการ กำลังตรวจสอบคิวงาน',
         partsReplaced: '-'
       };
 
@@ -610,7 +610,7 @@
 
       const newPmId = `PM-69-${String(state.pmLogs.length + 88).padStart(3, '0')}`;
       const todayStr = getThaiDateTime(true);
-      const inspector = document.getElementById('inp-pm-inspector').value.trim() || 'เจ้าหน้าที่ IT อาคาร 34';
+      const inspector = document.getElementById('inp-pm-inspector').value.trim() || 'เจ้าหน้าที่ให้บริการ';
       const notes = document.getElementById('inp-pm-notes').value.trim() || 'ตรวจสอบตามรอบบำรุงรักษาประจำเดือนเรียบร้อย';
 
       const newLog = {
@@ -777,7 +777,7 @@
     function openTicketEditorModal(ticketId) {
       const ticket = state.tickets.find(t => t.id === ticketId);
       if (!ticket) return;
-      const defaultTech = ticket.technicianName.includes('รอมอบหมาย') ? 'นายณัฐพล วงศ์สุวรรณ (นักวิชาการคอมพิวเตอร์)' : ticket.technicianName;
+      const defaultTech = ticket.technicianName.includes('รอมอบหมาย') ? 'นายวราวุธ  ชื่นครุฑ (นักวิชาการคอมพิวเตอร์ ชำนาญการ)' : ticket.technicianName;
       const optionsHtml = TRACKING_STEPS.map(st => `<option value="${st.key}" ${ticket.status === st.key ? 'selected' : ''}>${st.label}</option>`).join('');
 
       openModal(`
@@ -834,7 +834,7 @@
           return {
             ...t,
             status: newStatus,
-            technicianName: techName || 'เจ้าหน้าที่ IT อาคาร 34',
+            technicianName: techName || 'เจ้าหน้าที่ให้บริการ',
             techNotes: techNotes,
             partsReplaced: parts || '-',
             updatedAt: updatedTime
