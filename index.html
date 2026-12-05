@@ -80,7 +80,7 @@
         </button>
         <button type="button" id="btn-role-tech" onclick="switchRole('tech')" class="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-blue-200 hover:text-white">
           <i data-lucide="wrench" class="w-4 h-4 shrink-0"></i>
-          <span>สำหรับเจ้าหน้าที่ IT / ช่าง</span>
+          <span>สำหรับเจ้าหน้าที่รับเรื่อง / ช่าง</span>
           <span id="tech-badge-count" class="ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#D81B60] text-white">0</span>
         </button>
       </div>
@@ -157,7 +157,7 @@
         userConfirmed: false,
         createdAt: '05 ธ.ค. 2569 • 13:30 น.',
         updatedAt: '05 ธ.ค. 2569 • 14:15 น.',
-        technicianName: 'นายณัฐพล วงศ์สุวรรณ (นักวิชาการคอมพิวเตอร์)',
+        technicianName: 'นายวราวุธ  ชื่นครุฑ (นักวิชาการคอมพิวเตอร์ ชำนาญการ)',
         techNotes: 'เข้าตรวจสอบหน้างานแล้ว พบลูกยางดึงกระดาษเสื่อมสภาพ กำลังดำเนินการเปลี่ยนชุดลูกยางใหม่และทดสอบการพิมพ์',
         partsReplaced: 'Pickup Roller Tray 2 (1 ชุด)'
       },
@@ -262,7 +262,7 @@
       },
       pmForm: {
         assetId: 'QR-3400-PRN01',
-        inspector: 'นายณัฐพล วงศ์สุวรรณ',
+        inspector: 'นายวราวุธ  ชื่นครุฑ',
         results: { toner: 'pass', roller: 'pass', fuser: 'pass', testprint: 'pass', clean: 'pass' },
         health: 'normal',
         notes: ''
@@ -1095,7 +1095,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <label class="text-sm font-bold text-[#0F254E] flex items-center gap-2">
                 <i data-lucide="tag" class="w-4 h-4 text-[#D81B60]"></i>
-                <span>1. รหัสครุภัณฑ์ / Asset Tag (สแกน QR Code หรือเลือกจากรายการ)</span>
+                <span>1. เลขครุภัณฑ์ / Asset Tag (สแกน QR Code หรือเลือกจากรายการ)</span>
               </label>
               <button type="button" onclick="openQrScannerModal()" class="text-xs font-semibold text-[#D81B60] hover:underline flex items-center gap-1 self-start sm:self-auto">
                 <i data-lucide="list" class="w-3.5 h-3.5"></i> เลือกจากรายการห้องในอาคาร 34
@@ -1169,14 +1169,14 @@
           <div class="pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">ชื่อ-สกุล ผู้แจ้ง <span class="text-rose-500">*</span></label>
-              <input type="text" required id="inp-reporter-name" oninput="state.form.reporterName = this.value" value="${state.form.reporterName}" placeholder="เช่น อ.ดร.สมชาย ใจดี" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F254E]" />
+              <input type="text" required id="inp-reporter-name" oninput="state.form.reporterName = this.value" value="${state.form.reporterName}" placeholder="" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F254E]" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">ฝ่าย / กลุ่มงาน</label>
-              <input type="text" id="inp-reporter-dept" oninput="state.form.reporterDept = this.value" value="${state.form.reporterDept}" placeholder="เช่น ฝ่ายนวัตกรรมฯ / กลุ่มวิชาภาษา" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F254E]" />
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">ตำแหน่ง / ฝ่าย</label>
+              <input type="text" id="inp-reporter-dept" oninput="state.form.reporterDept = this.value" value="${state.form.reporterDept}" placeholder="เช่น นักวิชาการคอมพิวเตอร์ / ฝ่ายนวัตกรรมฯ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F254E]" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">เบอร์โทร / เบอร์ติดต่อภายใน</label>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">เบอร์ติดต่อ / เบอร์ติดต่อภายใน</label>
               <input type="text" id="inp-reporter-phone" oninput="state.form.reporterPhone = this.value" value="${state.form.reporterPhone}" placeholder="เช่น ภายใน 1265 หรือ 08x-xxx-xxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F254E]" />
             </div>
           </div>
